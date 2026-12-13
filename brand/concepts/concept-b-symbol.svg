@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Drill Baby Drill — Flute Bit</title>
+  <g id="symbol" fill="#111111">
+    <path d="M80 16 H176 L188 28 V48 H68 V28 Z"/>
+    <path d="M78 64 H178 V74 L78 132 Z"/>
+    <path d="M178 96 V128 L78 186 V154 Z"/>
+    <path d="M178 150 V204 L128 242 L78 208 Z"/>
+  </g>
+</svg>

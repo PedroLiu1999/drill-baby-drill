@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" width="960" height="256" role="img" aria-labelledby="title">
+  <title id="title">Drill Baby Drill — Hex-Bit Badge Lockup</title>
+  <g id="symbol" fill="#111111">
+    <path fill-rule="evenodd" d="M128 12 L228.5 70 L228.5 186 L128 244 L27.5 186 L27.5 70 Z M93.4 55.0 L162.6 55.0 L171.5 64.0 L171.5 76.8 L84.5 76.8 L84.5 64.0 Z M94.7 87.0 L161.3 87.0 L161.3 93.4 L94.7 131.8 Z M161.3 108.8 L161.3 129.3 L94.7 167.7 L94.7 147.2 Z M161.3 144.6 L161.3 177.9 L128.0 201.0 L94.7 183.0 Z"/>
+  </g>
+  <g id="wordmark" fill="#111111">
+    <text x="276" y="136" font-family="Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-size="64" font-weight="900" letter-spacing="1.5">DRILL BABY DRILL</text>
+    <text x="278" y="178" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="700" letter-spacing="3.5">LOCAL HANDYMAN CREW</text>
+  </g>
+</svg>

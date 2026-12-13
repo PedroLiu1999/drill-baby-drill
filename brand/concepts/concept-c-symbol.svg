@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Drill Baby Drill — Crew Hex</title>
+  <g id="symbol" fill="#111111">
+    <path fill-rule="evenodd" d="M240 128 L184 225 L72 225 L16 128 L72 31 L184 31 Z M206 128 L167 195.5 L89 195.5 L50 128 L89 60.5 L167 60.5 Z"/>
+    <path d="M74 74 H138 V100 H100 V138 H74 Z"/>
+    <path d="M182 182 H118 V156 H156 V118 H182 Z"/>
+  </g>
+</svg>

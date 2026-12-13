@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Drill Baby Drill — Chunky Bit</title>
+  <g id="symbol" fill="#111111">
+    <path d="M74 14 H182 L196 28 V48 H60 V28 Z"/>
+    <path d="M76 64 H180 V74 L76 134 Z"/>
+    <path d="M180 98 V130 L76 190 V158 Z"/>
+    <path d="M180 154 V206 L128 242 L76 212 Z"/>
+  </g>
+</svg>
