@@ -5,7 +5,7 @@
 const DBD_CONFIG = {
   businessName: "Drill Baby Drill",
   tagline: "Local two-mate handyman crew",
-  serviceArea: "Greater Manchester and nearby postcodes",
+  serviceArea: "Durham and nearby County Durham postcodes",
   phoneDisplay: "07700 900123",
   phoneHref: "+447700900123",
   email: "hello@drillbabydrill.example.co.uk",
@@ -88,56 +88,56 @@ const DBD_CONFIG = {
   pastJobs: [
     {
       title: "Wall mounted 65-inch flat panel TV",
-      area: "M20, Didsbury",
+      area: "DH1, Gilesgate",
       ballpark: "£85, 1.5 hrs",
       summary: "Fixed a heavy tilt bracket into brick behind plasterboard and tidied the HDMI leads into trunking.",
       icon: "tv"
     },
     {
       title: "Projector, screen alignment and AV system setup",
-      area: "M21, Chorlton",
+      area: "DH1, Framwellgate Moor",
       ballpark: "£160, 3 hrs",
       summary: "Ceiling mounted the projector above a 100-inch pull-down screen. Squared the throw geometry and wired the 5.1 AV receiver.",
       icon: "projector"
     },
     {
       title: "External security light wiring and smart light switches",
-      area: "SK4, Heaton Moor",
+      area: "DH1, Nevilles Cross",
       ballpark: "£95, 2 hrs",
       summary: "Wired a PIR floodlight above the back door and swapped three hallway switches for smart dimmers.",
       icon: "light"
     },
     {
       title: "Radiator repiping and full house radiator balancing",
-      area: "M33, Sale",
+      area: "DH1, Belmont",
       ballpark: "£110, 2.5 hrs",
       summary: "Replaced two weeping copper radiator tails. Balanced the lockshield valves so the upstairs bedrooms heat evenly.",
       icon: "radiator"
     },
     {
       title: "Raised loft boarding for storage",
-      area: "M19, Levenshulme",
+      area: "DH1, Newton Hall",
       ballpark: "£220, 4 hrs",
       summary: "Fitted 175mm loft legs over the existing insulation and screwed down tongue-and-groove boards across the centre joists.",
       icon: "loft"
     },
     {
       title: "Car panel dent repair",
-      area: "M22, Northenden",
+      area: "DH1, Pity Me",
       ballpark: "£70, 1 hr",
       summary: "Pulled and tapped out a shallow parking crease on a rear quarter panel without cracking the paint.",
       icon: "car"
     },
     {
       title: "Garage roof refelt and repair",
-      area: "M20, Withington",
+      area: "DH1, Shincliffe",
       ballpark: "£240, 4 hrs",
       summary: "Stripped perished felt off a single-storey brick garage, patched the decking, and laid new mineral felt.",
       icon: "roof"
     },
     {
       title: "Oil, filter and spark plug service",
-      area: "SK4, Heaton Chapel",
+      area: "DH7, Langley Moor",
       ballpark: "£65, 1 hr",
       summary: "Drained the old engine oil and fitted a new filter on the driveway. Replaced all four spark plugs and topped up fluids.",
       icon: "car"
@@ -147,19 +147,19 @@ const DBD_CONFIG = {
   guestbook: [
     {
       author: "Claire T.",
-      area: "Didsbury",
+      area: "Gilesgate",
       date: "November 2026",
       quote: "Peter mounted our 65-inch TV, aligned the projector and screen, and wired up the AV amp in one afternoon."
     },
     {
       author: "Rajesh P.",
-      area: "Chorlton",
+      area: "Framwellgate Moor",
       date: "October 2026",
       quote: "Luke repiped a leaking bedroom radiator and balanced the house. Every room warms up properly now."
     },
     {
       author: "Mags & Kev",
-      area: "Heaton Moor",
+      area: "Belmont",
       date: "September 2026",
       quote: "Boarded our loft over the insulation and fitted smart switches downstairs for the exact price they quoted from our photos."
     }

@@ -14,7 +14,7 @@ const {
 test("validateJobRequest accepts valid payload with mobile only", () => {
   const res = validateJobRequest({
     name: "Claire",
-    postcode: "M20 2RN",
+    postcode: "DH1 3LE",
     mobile: "07700 900111",
     email: "",
     description: "Mount a 55-inch TV on a brick wall."
@@ -26,7 +26,7 @@ test("validateJobRequest accepts valid payload with mobile only", () => {
 test("validateJobRequest accepts valid payload with email only", () => {
   const res = validateJobRequest({
     name: "Raj",
-    postcode: "SK4",
+    postcode: "DH1",
     mobile: "",
     email: "raj@example.co.uk",
     description: "Board the loft over insulation."
@@ -38,7 +38,7 @@ test("validateJobRequest accepts valid payload with email only", () => {
 test("validateJobRequest rejects missing mobile AND email", () => {
   const res = validateJobRequest({
     name: "Sam",
-    postcode: "M21",
+    postcode: "DH7",
     mobile: "",
     email: "",
     description: "Balance downstairs radiators."
@@ -62,7 +62,7 @@ test("validateJobRequest rejects missing required fields and malformed email", (
 test("buildMailtoHref encodes subject and Job Request details", () => {
   const href = buildMailtoHref("hello@drillbabydrill.example.co.uk", "Drill Baby Drill", {
     name: "Alex",
-    postcode: "M20 2RN",
+    postcode: "DH1 3LE",
     mobile: "07700 900555",
     email: "",
     service: "TV, projector and AV setup",
@@ -72,7 +72,7 @@ test("buildMailtoHref encodes subject and Job Request details", () => {
   });
   assert.ok(href.startsWith("mailto:hello%40drillbabydrill.example.co.uk?subject="));
   const decoded = decodeURIComponent(href);
-  assert.ok(decoded.includes("M20 2RN"));
+  assert.ok(decoded.includes("DH1 3LE"));
   assert.ok(decoded.includes("TV, projector and AV setup"));
   assert.ok(decoded.includes("Weekend / Urgent: Yes"));
   assert.ok(decoded.includes("Align ceiling projector and screen"));
@@ -125,6 +125,15 @@ test("site-config uses UK localisation, GBP pricing, Gas Safe / Part P exclusion
     "oil and filter"
   ]) {
     assert.ok(allText.includes(keyword), `Expected config to include "${keyword}"`);
+  }
+
+  assert.ok(config.serviceArea.includes("Durham"));
+  const root = path.resolve(__dirname, "..");
+  for (const file of ["site-config.js", "index.html"]) {
+    const content = fs.readFileSync(path.join(root, file), "utf8");
+    for (const oldPlace of ["Manchester", "Didsbury", "Chorlton"]) {
+      assert.equal(content.includes(oldPlace), false, `${file} should not contain ${oldPlace}`);
+    }
   }
 });
 
