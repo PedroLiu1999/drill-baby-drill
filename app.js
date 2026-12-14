@@ -57,7 +57,7 @@
 
   function buildMailtoHref(toEmail, businessName, data) {
     var d = data || {};
-    var subject = "[" + (businessName || "Drill Baby Drill") + "] Job Request — " +
+    var subject = "[" + (businessName || "Drill Baby Drill") + "] Job request: " +
       String(d.service || "Odd Job") + " (" + String(d.postcode || "Local") + ")";
     var lines = [
       "Name: " + String(d.name || "").trim(),
@@ -79,9 +79,11 @@
   function getJobIconSvg(type) {
     var icons = {
       tv: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="6" width="30" height="20" fill="#001F54" stroke="#000" stroke-width="2"/><rect x="7" y="10" width="22" height="12" fill="#FFCC00"/><rect x="14" y="26" width="8" height="4" fill="#111"/><rect x="10" y="30" width="16" height="2" fill="#111"/></svg>',
-      shelf: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="10" width="28" height="4" fill="#001F54" stroke="#000" stroke-width="1.5"/><polygon points="8,14 14,14 8,24" fill="#FFCC00" stroke="#000" stroke-width="1"/><polygon points="28,14 22,14 28,24" fill="#FFCC00" stroke="#000" stroke-width="1"/><rect x="10" y="4" width="6" height="6" fill="#990000"/><rect x="19" y="5" width="7" height="5" fill="#005A1F"/></svg>',
-      door: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="9" y="3" width="18" height="30" fill="#001F54" stroke="#000" stroke-width="2"/><rect x="13" y="7" width="10" height="8" fill="#FFFFCC"/><rect x="13" y="18" width="10" height="10" fill="#FFFFCC"/><circle cx="24" cy="18" r="2" fill="#FFCC00"/></svg>',
-      garden: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="12" width="6" height="20" fill="#001F54" stroke="#000" stroke-width="1.5"/><rect x="15" y="10" width="6" height="22" fill="#001F54" stroke="#000" stroke-width="1.5"/><rect x="26" y="12" width="6" height="20" fill="#001F54" stroke="#000" stroke-width="1.5"/><rect x="2" y="18" width="32" height="4" fill="#FFCC00" stroke="#000" stroke-width="1"/></svg>'
+      projector: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="28" height="16" fill="#FFFFCC" stroke="#001F54" stroke-width="2"/><rect x="10" y="25" width="16" height="7" fill="#001F54" stroke="#000" stroke-width="1.5"/><circle cx="21" cy="28.5" r="2.5" fill="#FFCC00"/><polygon points="16,21 20,21 23,25 13,25" fill="#C0C0C0"/></svg>',
+      light: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="14" r="8" fill="#FFCC00" stroke="#000" stroke-width="2"/><rect x="14" y="22" width="8" height="6" fill="#001F54" stroke="#000" stroke-width="1.5"/><line x1="18" y1="2" x2="18" y2="5" stroke="#001F54" stroke-width="2"/><line x1="6" y1="14" x2="9" y2="14" stroke="#001F54" stroke-width="2"/><line x1="27" y1="14" x2="30" y2="14" stroke="#001F54" stroke-width="2"/></svg>',
+      radiator: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="8" width="26" height="20" fill="#FFFFFF" stroke="#001F54" stroke-width="2"/><line x1="11" y1="10" x2="11" y2="26" stroke="#001F54" stroke-width="2.5"/><line x1="18" y1="10" x2="18" y2="26" stroke="#001F54" stroke-width="2.5"/><line x1="25" y1="10" x2="25" y2="26" stroke="#001F54" stroke-width="2.5"/><rect x="2" y="23" width="3" height="4" fill="#FFCC00" stroke="#000" stroke-width="1"/></svg>',
+      loft: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,4 33,18 3,18" fill="#001F54" stroke="#000" stroke-width="1.5"/><rect x="6" y="18" width="24" height="13" fill="#FFFFCC" stroke="#000" stroke-width="1.5"/><rect x="8" y="21" width="20" height="4" fill="#FFCC00" stroke="#000" stroke-width="1"/></svg>',
+      car: '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M5 21 L9 13 H25 L31 21 V27 H5 Z" fill="#001F54" stroke="#000" stroke-width="1.5"/><rect x="10" y="15" width="6" height="5" fill="#FFFFCC"/><rect x="18" y="15" width="7" height="5" fill="#FFFFCC"/><circle cx="11" cy="27" r="3.5" fill="#FFCC00" stroke="#000" stroke-width="1.5"/><circle cx="25" cy="27" r="3.5" fill="#FFCC00" stroke="#000" stroke-width="1.5"/></svg>'
     };
     return icons[type] || icons.tv;
   }
@@ -98,7 +100,6 @@
     var cfg = window.DBD_CONFIG;
     if (!cfg) return;
 
-    // Header & sidebar details
     var hdrName = document.getElementById("hdr-business-name");
     var hdrTag = document.getElementById("hdr-tagline");
     var hdrPhone = document.getElementById("hdr-phone-link");
@@ -136,14 +137,12 @@
       gbLink.href = "mailto:" + encodeURIComponent(cfg.email) + "?subject=" + encodeURIComponent("Guestbook Entry for " + cfg.businessName);
     }
 
-    // Hit counter
     var counterEl = document.getElementById("hit-counter");
     if (counterEl) {
       var count = nextHitCount(window.localStorage, cfg.hitCounterSeed);
       counterEl.textContent = formatHitCount(count);
     }
 
-    // Services table & dropdown
     var tbody = document.getElementById("services-tbody");
     var serviceSelect = document.getElementById("req-service");
     if (tbody && Array.isArray(cfg.services)) {
@@ -178,7 +177,6 @@
     if (rateCallout) rateCallout.textContent = cfg.callOutMinimum;
     if (rateHourly) rateHourly.textContent = cfg.hourlyGuideRate;
 
-    // Boundaries
     var weDoList = document.getElementById("we-do-list");
     var weDontList = document.getElementById("we-dont-list");
     if (weDoList && Array.isArray(cfg.weDo)) {
@@ -194,7 +192,6 @@
       });
     }
 
-    // Past Jobs
     var jobsGrid = document.getElementById("past-jobs-grid");
     if (jobsGrid && Array.isArray(cfg.pastJobs)) {
       jobsGrid.innerHTML = "";
@@ -215,7 +212,6 @@
       });
     }
 
-    // Crew
     var crewGrid = document.getElementById("crew-grid");
     if (crewGrid && Array.isArray(cfg.crew)) {
       crewGrid.innerHTML = "";
@@ -233,21 +229,19 @@
       });
     }
 
-    // Guestbook
     var gbList = document.getElementById("guestbook-list");
     if (gbList && Array.isArray(cfg.guestbook)) {
       gbList.innerHTML = "";
       cfg.guestbook.forEach(function (entry) {
         var card = el("article", "guestbook-entry");
-        var quote = el("blockquote", "", "\u201C" + entry.quote + "\u201D");
-        var meta = el("div", "guestbook-meta", "\u2014 " + entry.author + ", " + entry.area + " (" + entry.date + ")");
+        var quote = el("blockquote", "", '"' + entry.quote + '"');
+        var meta = el("div", "guestbook-meta", "- " + entry.author + ", " + entry.area + " (" + entry.date + ")");
         card.appendChild(quote);
         card.appendChild(meta);
         gbList.appendChild(card);
       });
     }
 
-    // Job Request form
     var form = document.getElementById("job-request-form");
     var statusBox = document.getElementById("form-status");
     if (form && statusBox) {
@@ -268,7 +262,7 @@
         if (!check.ok) {
           statusBox.hidden = false;
           statusBox.className = "form-status is-error";
-          statusBox.innerHTML = "<strong>Hold on — a couple of details are missing:</strong><ul>" +
+          statusBox.innerHTML = "<strong>Missing details:</strong><ul>" +
             check.errors.map(function (e) { return "<li>" + e + "</li>"; }).join("") + "</ul>";
           return;
         }
@@ -278,7 +272,7 @@
         if (cfg.formEndpoint && cfg.formEndpoint.trim() !== "") {
           statusBox.hidden = false;
           statusBox.className = "form-status is-ok";
-          statusBox.textContent = "Sending your Job Request to the Crew...";
+          statusBox.textContent = "Sending your job request to the crew...";
           fetch(cfg.formEndpoint.trim(), {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -287,24 +281,24 @@
             .then(function (res) {
               if (!res.ok) throw new Error("HTTP " + res.status);
               statusBox.className = "form-status is-ok";
-              statusBox.innerHTML = "<strong>Job Request received!</strong> Cheers, " +
+              statusBox.innerHTML = "<strong>Job request received.</strong> Thanks, " +
                 payload.name.replace(/</g, "&lt;") +
-                ". We'll review it and send back a Quote shortly. Got photos? Text them to <strong>" +
+                ". We will review it and send a quote shortly. Got photos? Text them to <strong>" +
                 cfg.phoneDisplay + "</strong>.";
               form.reset();
             })
             .catch(function () {
               statusBox.className = "form-status is-error";
               statusBox.innerHTML = "<strong>Could not reach the form server.</strong> Please <a href=\"" +
-                mailtoUrl + "\">click here to send your Job Request via email</a> or text us on <strong>" +
+                mailtoUrl + "\">click here to send your job request via email</a> or text us on <strong>" +
                 cfg.phoneDisplay + "</strong>.";
             });
         } else {
           statusBox.hidden = false;
           statusBox.className = "form-status is-ok";
-          statusBox.innerHTML = "<strong>Job Request ready to send!</strong> " +
+          statusBox.innerHTML = "<strong>Job request ready to send.</strong> " +
             "<a href=\"" + mailtoUrl + "\">Click here to open it in your email app</a>, " +
-            "or text/WhatsApp the details (plus any photos) straight to <strong>" + cfg.phoneDisplay + "</strong>.";
+            "or text or WhatsApp the details (plus any photos) to <strong>" + cfg.phoneDisplay + "</strong>.";
         }
       });
     }

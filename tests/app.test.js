@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const config = require("../site-config.js");
 const {
@@ -27,7 +29,7 @@ test("validateJobRequest accepts valid payload with email only", () => {
     postcode: "SK4",
     mobile: "",
     email: "raj@example.co.uk",
-    description: "Assemble a 2-door wardrobe."
+    description: "Board the loft over insulation."
   });
   assert.equal(res.ok, true);
   assert.deepEqual(res.errors, []);
@@ -39,7 +41,7 @@ test("validateJobRequest rejects missing mobile AND email", () => {
     postcode: "M21",
     mobile: "",
     email: "",
-    description: "Fix garden gate latch."
+    description: "Balance downstairs radiators."
   });
   assert.equal(res.ok, false);
   assert.ok(res.errors.some((e) => e.includes("mobile number or an email")));
@@ -63,17 +65,17 @@ test("buildMailtoHref encodes subject and Job Request details", () => {
     postcode: "M20 2RN",
     mobile: "07700 900555",
     email: "",
-    service: "TV & Shelf Mounting",
+    service: "TV, projector and AV setup",
     timing: "This Week",
     urgent: true,
-    description: "Hang floating shelf"
+    description: "Align ceiling projector and screen"
   });
   assert.ok(href.startsWith("mailto:hello%40drillbabydrill.example.co.uk?subject="));
   const decoded = decodeURIComponent(href);
   assert.ok(decoded.includes("M20 2RN"));
-  assert.ok(decoded.includes("TV & Shelf Mounting"));
+  assert.ok(decoded.includes("TV, projector and AV setup"));
   assert.ok(decoded.includes("Weekend / Urgent: Yes"));
-  assert.ok(decoded.includes("Hang floating shelf"));
+  assert.ok(decoded.includes("Align ceiling projector and screen"));
 });
 
 test("formatHitCount pads to 6 digits and nextHitCount increments safely", () => {
@@ -94,16 +96,39 @@ test("formatHitCount pads to 6 digits and nextHitCount increments safely", () =>
   assert.equal(nextHitCount(brokenStorage, 427), 428);
 });
 
-test("site-config uses UK localisation, GBP pricing, and Gas Safe / Part P exclusions", () => {
+test("site-config uses UK localisation, GBP pricing, Gas Safe / Part P exclusions, and all 8 real jobs", () => {
   assert.ok(config.callOutMinimum.includes("£"));
   assert.ok(config.hourlyGuideRate.includes("£"));
   for (const svc of config.services) {
     assert.ok(svc.guidePrice.includes("£"), `Expected £ in ${svc.name}`);
   }
 
-  const allText = JSON.stringify(config);
+  const allText = JSON.stringify(config).toLowerCase();
   assert.equal(allText.includes("$"), false, "Should not contain USD $");
-  assert.equal(/\b(ZIP|Venmo|Zelle|Drywall)\b/i.test(allText), false, "Should use UK terms");
+  assert.equal(/\b(zip|venmo|zelle|drywall)\b/i.test(allText), false, "Should use UK terms");
   assert.ok(config.weDontDo.some((item) => item.includes("Gas Safe")));
   assert.ok(config.weDontDo.some((item) => item.includes("Part P")));
+
+  for (const keyword of [
+    "external",
+    "repiping",
+    "balancing",
+    "car panel dent",
+    "loft boarding",
+    "smart light switch",
+    "flat panel tv",
+    "projector"
+  ]) {
+    assert.ok(allText.includes(keyword), `Expected config to include "${keyword}"`);
+  }
+});
+
+test("unslop: site copy has no em dashes, en dashes, or curly quotes", () => {
+  const root = path.resolve(__dirname, "..");
+  for (const file of ["site-config.js", "index.html", "app.js"]) {
+    const content = fs.readFileSync(path.join(root, file), "utf8");
+    for (const forbidden of ["\u2014", "\u2013", "\u201C", "\u201D", "&mdash;", "&ldquo;", "&rdquo;", "\\u2014", "\\u201C", "\\u201D"]) {
+      assert.equal(content.includes(forbidden), false, `${file} should not contain ${forbidden}`);
+    }
+  }
 });
