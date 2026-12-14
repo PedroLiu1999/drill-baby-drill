@@ -5,7 +5,7 @@
 const DBD_CONFIG = {
   businessName: "Drill Baby Drill",
   tagline: "Local two-mate handyman crew",
-  serviceArea: "Greater Manchester & Surrounds (Edit Postcode Area)",
+  serviceArea: "Greater Manchester and nearby postcodes",
   phoneDisplay: "07700 900123",
   phoneHref: "+447700900123",
   email: "hello@drillbabydrill.example.co.uk",
@@ -14,8 +14,8 @@ const DBD_CONFIG = {
   // Leave blank ("") to use the built-in mailto: fallback.
   formEndpoint: "",
 
-  hours: "Mon to Fri evenings (18:00 to 21:00), Sat and Sun (08:30 to 18:00)",
-  payments: ["Cash", "Bank Transfer (Faster Payments)", "Monzo"],
+  hours: "Mon to Fri 18:00 to 21:00, Sat and Sun 08:30 to 18:00",
+  payments: ["Cash", "Bank transfer", "Monzo"],
   callOutMinimum: "£50",
   hourlyGuideRate: "£45/hr",
   hitCounterSeed: 427,
@@ -64,8 +64,8 @@ const DBD_CONFIG = {
   ],
 
   weDontDo: [
-    "Gas Safe work (boilers, gas hobs, and gas pipework)",
-    "Part P notifiable electrical work (consumer units, new circuits, or full rewires)",
+    "Gas Safe work on boilers, gas hobs, or gas pipework",
+    "Part P notifiable electrical work such as new circuits, consumer units, or full rewires",
     "High-level house roofing, chimney work, or multi-storey scaffolding",
     "Structural knock-throughs or load-bearing walls"
   ],
@@ -74,14 +74,14 @@ const DBD_CONFIG = {
     {
       name: "Peter Liu",
       role: "Manual work, electrical, and AV",
-      bio: "Keen on hands-on manual jobs and electrical work: wall mounting large TVs, aligning projectors and screens, AV setup, fitting smart light switches, wiring external lights, loft boarding, and garage roof repairs.",
-      favouriteTool: "18V SDS Combi Drill"
+      bio: "Peter handles manual jobs, electrical work, and AV setups. He mounts large flat panel TVs, aligns projectors and screens, fits smart light switches, wires external lights, boards lofts, and repairs garage roofs.",
+      favouriteTool: "18V SDS combi drill"
     },
     {
       name: "Luke Chin",
       role: "Plumbing and car repair",
-      bio: "Experienced in plumbing and car maintenance: repiping and balancing radiators, household plumbing fixes, car panel dent repairs, spark plug changes, and oil and filter changes.",
-      favouriteTool: "Socket Set and Pipe Cutter"
+      bio: "Luke handles plumbing and car maintenance. He repipes and balances radiators, fixes household leaks, pulls car panel dents, and does spark plug, oil, and filter changes.",
+      favouriteTool: "Socket set and pipe cutter"
     }
   ],
 
@@ -90,35 +90,35 @@ const DBD_CONFIG = {
       title: "Wall mounted 65-inch flat panel TV",
       area: "M20, Didsbury",
       ballpark: "£85, 1.5 hrs",
-      summary: "Fixed a heavy tilt bracket into brick behind plasterboard, hid the HDMI runs in trunking, and levelled the screen.",
+      summary: "Fixed a heavy tilt bracket into brick behind plasterboard and tidied the HDMI leads into trunking.",
       icon: "tv"
     },
     {
       title: "Projector, screen alignment and AV system setup",
       area: "M21, Chorlton",
       ballpark: "£160, 3 hrs",
-      summary: "Ceiling mounted the projector, hung a 100-inch pull-down screen, aligned the throw geometry, and wired the 5.1 AV receiver.",
+      summary: "Ceiling mounted the projector above a 100-inch pull-down screen. Squared the throw geometry and wired the 5.1 AV receiver.",
       icon: "projector"
     },
     {
       title: "External security light wiring and smart light switches",
       area: "SK4, Heaton Moor",
       ballpark: "£95, 2 hrs",
-      summary: "Wired a PIR floodlight above the back door and swapped three hallway switches for neutral-free smart dimmers.",
+      summary: "Wired a PIR floodlight above the back door and swapped three hallway switches for smart dimmers.",
       icon: "light"
     },
     {
       title: "Radiator repiping and full house radiator balancing",
       area: "M33, Sale",
       ballpark: "£110, 2.5 hrs",
-      summary: "Replaced two weeping radiator tails in copper, fitted new TRVs, and balanced lockshield valves so upstairs bedrooms heat evenly.",
+      summary: "Replaced two weeping copper radiator tails. Balanced the lockshield valves so the upstairs bedrooms heat evenly.",
       icon: "radiator"
     },
     {
       title: "Raised loft boarding for storage",
       area: "M19, Levenshulme",
       ballpark: "£220, 4 hrs",
-      summary: "Fitted 175mm loft legs over existing mineral wool and screwed down tongue-and-groove chipboard across the centre joists.",
+      summary: "Fitted 175mm loft legs over the existing insulation and screwed down tongue-and-groove boards across the centre joists.",
       icon: "loft"
     },
     {
@@ -132,14 +132,14 @@ const DBD_CONFIG = {
       title: "Garage roof refelt and repair",
       area: "M20, Withington",
       ballpark: "£240, 4 hrs",
-      summary: "Stripped perished felt on a single-storey brick garage, patched the decking, and laid new heavy-duty mineral felt.",
+      summary: "Stripped perished felt off a single-storey brick garage, patched the decking, and laid new mineral felt.",
       icon: "roof"
     },
     {
       title: "Oil, filter and spark plug service",
       area: "SK4, Heaton Chapel",
       ballpark: "£65, 1 hr",
-      summary: "Drained old engine oil, fitted a fresh oil filter, replaced all four spark plugs, and checked fluid levels on the driveway.",
+      summary: "Drained the old engine oil and fitted a new filter on the driveway. Replaced all four spark plugs and topped up fluids.",
       icon: "car"
     }
   ],
@@ -149,19 +149,19 @@ const DBD_CONFIG = {
       author: "Claire T.",
       area: "Didsbury",
       date: "November 2026",
-      quote: "They mounted our 65-inch TV, aligned the living room projector and screen, and set up the AV amp in one afternoon."
+      quote: "Peter mounted our 65-inch TV, aligned the projector and screen, and wired up the AV amp in one afternoon."
     },
     {
       author: "Rajesh P.",
       area: "Chorlton",
       date: "October 2026",
-      quote: "Repiped a leaking bedroom radiator and balanced the whole house. Every room warms up properly now."
+      quote: "Luke repiped a leaking bedroom radiator and balanced the house. Every room warms up properly now."
     },
     {
       author: "Mags & Kev",
       area: "Heaton Moor",
       date: "September 2026",
-      quote: "Boarded our loft over the insulation and fitted smart switches downstairs. Quoted from two texted photos and charged what they said."
+      quote: "Boarded our loft over the insulation and fitted smart switches downstairs for the exact price they quoted from our photos."
     }
   ]
 };

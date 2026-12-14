@@ -168,8 +168,8 @@
         opt.value = svc.name;
         serviceSelect.appendChild(opt);
       });
-      var otherOpt = el("option", "", "Other / Odd Job");
-      otherOpt.value = "Other / Odd Job";
+      var otherOpt = el("option", "", "Other or odd job");
+      otherOpt.value = "Other or odd job";
       serviceSelect.appendChild(otherOpt);
     }
 
