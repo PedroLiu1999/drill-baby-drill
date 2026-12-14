@@ -110,6 +110,8 @@ test("site-config uses UK localisation, GBP pricing, Gas Safe / Part P exclusion
   assert.ok(config.weDontDo.some((item) => item.includes("Part P")));
 
   for (const keyword of [
+    "peter liu",
+    "luke chin",
     "external",
     "repiping",
     "balancing",
@@ -117,7 +119,10 @@ test("site-config uses UK localisation, GBP pricing, Gas Safe / Part P exclusion
     "loft boarding",
     "smart light switch",
     "flat panel tv",
-    "projector"
+    "projector",
+    "garage roof",
+    "spark plug",
+    "oil and filter"
   ]) {
     assert.ok(allText.includes(keyword), `Expected config to include "${keyword}"`);
   }

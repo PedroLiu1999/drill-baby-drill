@@ -38,14 +38,14 @@ const DBD_CONFIG = {
       guidePrice: "From £60"
     },
     {
-      name: "Loft boarding",
-      examples: "Fitting raised loft legs over insulation and laying storage boards",
+      name: "Loft boarding and garage roof repairs",
+      examples: "Raised loft boarding for storage, and refelting or repairing flat garage roofs",
       guidePrice: "From £120"
     },
     {
-      name: "Car panel dent repair",
-      examples: "Pulling and tapping out minor car panel dents",
-      guidePrice: "From £65"
+      name: "Car servicing and panel dent repair",
+      examples: "Oil and filter changes, spark plug changes, and pulling or tapping out minor car panel dents",
+      guidePrice: "From £60"
     },
     {
       name: "General household odd jobs",
@@ -58,30 +58,30 @@ const DBD_CONFIG = {
     "Wall mounting large flat panel TVs, fitting and aligning projectors and screens, and setting up AV systems",
     "Fitting smart light switches and wiring external lights",
     "Repiping radiators and balancing heating systems",
-    "Raised loft boarding for storage",
-    "Minor car panel dent repair",
+    "Raised loft boarding for storage, and refelting or repairing garage roofs",
+    "Car oil and filter changes, spark plug changes, and minor panel dent repair",
     "Household repairs, flat-pack assembly, and free quotes from a job request with texted photos"
   ],
 
   weDontDo: [
     "Gas Safe work (boilers, gas hobs, and gas pipework)",
     "Part P notifiable electrical work (consumer units, new circuits, or full rewires)",
-    "Roofing, chimney work, or multi-storey scaffolding",
+    "High-level house roofing, chimney work, or multi-storey scaffolding",
     "Structural knock-throughs or load-bearing walls"
   ],
 
   crew: [
     {
-      name: "Sam (Edit Name)",
-      role: "Co-founder, TV/AV, projectors and smart switches",
-      bio: "Handles large flat panel TV wall mounts, projector and screen alignment, AV receiver setup, smart light switches, and external light wiring.",
+      name: "Peter Liu",
+      role: "Manual work, electrical, and AV",
+      bio: "Keen on hands-on manual jobs and electrical work: wall mounting large TVs, aligning projectors and screens, AV setup, fitting smart light switches, wiring external lights, loft boarding, and garage roof repairs.",
       favouriteTool: "18V SDS Combi Drill"
     },
     {
-      name: "Dan (Edit Name)",
-      role: "Co-founder, radiators, loft boarding and panel repairs",
-      bio: "Takes care of radiator repiping and balancing, raised loft boarding, minor car panel dent repairs, and general household fixes.",
-      favouriteTool: "Pipe Cutter and Laser Level"
+      name: "Luke Chin",
+      role: "Plumbing and car repair",
+      bio: "Experienced in plumbing and car maintenance: repiping and balancing radiators, household plumbing fixes, car panel dent repairs, spark plug changes, and oil and filter changes.",
+      favouriteTool: "Socket Set and Pipe Cutter"
     }
   ],
 
@@ -126,6 +126,20 @@ const DBD_CONFIG = {
       area: "M22, Northenden",
       ballpark: "£70, 1 hr",
       summary: "Pulled and tapped out a shallow parking crease on a rear quarter panel without cracking the paint.",
+      icon: "car"
+    },
+    {
+      title: "Garage roof refelt and repair",
+      area: "M20, Withington",
+      ballpark: "£240, 4 hrs",
+      summary: "Stripped perished felt on a single-storey brick garage, patched the decking, and laid new heavy-duty mineral felt.",
+      icon: "roof"
+    },
+    {
+      title: "Oil, filter and spark plug service",
+      area: "SK4, Heaton Chapel",
+      ballpark: "£65, 1 hr",
+      summary: "Drained old engine oil, fitted a fresh oil filter, replaced all four spark plugs, and checked fluid levels on the driveway.",
       icon: "car"
     }
   ],
